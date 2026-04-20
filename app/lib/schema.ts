@@ -220,17 +220,37 @@ export const EstudioSchema = z.object({
     .array(
       z.object({
         desde_anotacion: z.number().int(),
-        titular: z.string(),
-        identificacion: z.string().nullable(),
+        titulares: z
+          .array(
+            z.object({
+              nombre: z.string().describe("Nombre completo o razón social"),
+              identificacion: z.string().nullable().describe("CC, NIT o null"),
+              porcentaje: z
+                .number()
+                .nullable()
+                .describe(
+                  "Cuota de dominio 0-100. Si el CTL lo indica explícitamente (fracción o porcentaje), úsalo. Si la adjudicación/sucesión reparte entre N titulares sin distinguir, usa 100/N. null si no es determinable.",
+                ),
+            }),
+          )
+          .min(1)
+          .describe(
+            "Co-titulares del derecho de dominio durante esta etapa de la cadena. Las cuotas deben sumar 100 cuando todos los porcentajes son conocidos.",
+          ),
+        porcentaje_presumido: z
+          .boolean()
+          .describe(
+            "true si los porcentajes se infirieron por reparto igual entre N titulares sin que el CTL los indique explícitamente. false si son explícitos o si algún porcentaje es null.",
+          ),
         desde_fecha: z.string().describe("YYYY-MM-DD"),
         hasta_fecha: z
           .string()
           .nullable()
-          .describe("YYYY-MM-DD, null si es el titular actual"),
+          .describe("YYYY-MM-DD, null si son los titulares actuales"),
       }),
     )
     .describe(
-      "Cadena de tradición reconstruida a partir de las compraventas, sucesiones, adjudicaciones en orden cronológico",
+      "Cadena de tradición reconstruida a partir de las compraventas, sucesiones, adjudicaciones en orden cronológico. Cada etapa agrupa a todos los co-titulares vigentes en ese tramo.",
     ),
   anotaciones: z
     .array(Anotacion)

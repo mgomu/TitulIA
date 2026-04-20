@@ -112,4 +112,37 @@ describe("EstudioSchema", () => {
     expect(r.data.folio.hora_emision).toBe("11:55");
     expect(r.data.inmueble.cedula_catastral).toBeNull();
   });
+
+  it("acepta cadena_titulares con cuotas explícitas", () => {
+    const sample = structuredClone(validSample) as Record<string, unknown>;
+    sample.cadena_titulares = [
+      {
+        desde_anotacion: 1,
+        titulares: [
+          { nombre: "JUAN PEREZ", identificacion: "CC 1.234", porcentaje: 60 },
+          { nombre: "ANA GOMEZ", identificacion: null, porcentaje: 40 },
+        ],
+        porcentaje_presumido: false,
+        desde_fecha: "2010-01-01",
+        hasta_fecha: null,
+      },
+    ];
+    const r = EstudioSchema.safeParse(sample);
+    expect(r.success).toBe(true);
+  });
+
+  it("rechaza entrada de cadena_titulares sin titulares", () => {
+    const sample = structuredClone(validSample) as Record<string, unknown>;
+    sample.cadena_titulares = [
+      {
+        desde_anotacion: 1,
+        titulares: [],
+        porcentaje_presumido: false,
+        desde_fecha: "2010-01-01",
+        hasta_fecha: null,
+      },
+    ];
+    const r = EstudioSchema.safeParse(sample);
+    expect(r.success).toBe(false);
+  });
 });

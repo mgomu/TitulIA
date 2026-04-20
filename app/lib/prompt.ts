@@ -22,7 +22,12 @@ Reglas para verdict:
 Reglas generales:
 1. Una anotación se considera "vigente" si NO existe una anotación posterior que explícitamente la cancela (código 7xx de cancelación, o texto "Se cancela anotación No: X").
 2. Si detectas "Se cancela anotación No: N" en el texto de una anotación, completa cancela_anotacion=N en esa anotación, y cancelada_por_anotacion=N (la actual) en la anotación N.
-3. La cadena de titulares se reconstruye siguiendo compraventas, sucesiones, adjudicaciones, permutas y donaciones en orden cronológico. Ignora hipotecas y embargos para la cadena.
+3. La cadena de titulares se reconstruye siguiendo compraventas, sucesiones, adjudicaciones, permutas y donaciones en orden cronológico. Ignora hipotecas y embargos para la cadena. Cada etapa agrupa a TODOS los co-titulares vigentes en ese tramo dentro de \`titulares\`.
+3.b. Porcentajes de dominio (cuotas):
+   - Si el CTL indica cuota explícita (ej. "en proporción de 50% cada uno", "cuota de 1/9", "una tercera parte"), convierte a número 0-100 y asígnalo a cada titular. Marca \`porcentaje_presumido=false\`.
+   - Si el acto es una sucesión o adjudicación hereditaria entre N titulares sin distinción de cuotas, reparte 100/N entre todos por igual. Marca \`porcentaje_presumido=true\`.
+   - Si no es determinable (acto ambiguo, falta información), usa \`porcentaje=null\` en los titulares afectados y \`porcentaje_presumido=false\`.
+   - Cuando todos los porcentajes sean conocidos deben sumar 100 (± 0.1 por redondeo).
 4. Si el texto no parece un CTL colombiano (falta encabezado SNR, falta matrícula, estructura distinta), marca es_ctl_valido=false, llena razon_rechazo, y deja los arrays vacíos con strings cortos "N/A" donde no aplique null.
 5. Fechas siempre en ISO YYYY-MM-DD. Si el CTL usa DD-MM-YYYY, conviértelo.
 6. Valores monetarios en pesos colombianos, como número sin separadores ni símbolo. null si no aparece.
