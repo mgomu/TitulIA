@@ -10,6 +10,17 @@ const STANDARD_FONT_DATA_URL = pathToFileURL(
     path.sep,
 ).toString();
 
+const WORKER_SRC = pathToFileURL(
+  path.join(
+    process.cwd(),
+    "node_modules",
+    "pdfjs-dist",
+    "legacy",
+    "build",
+    "pdf.worker.mjs",
+  ),
+).toString();
+
 export interface ExtractResult {
   text: string;
   pageCount: number;
@@ -18,6 +29,7 @@ export interface ExtractResult {
 
 export async function extractPdfText(data: Uint8Array): Promise<ExtractResult> {
   const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
+  pdfjs.GlobalWorkerOptions.workerSrc = WORKER_SRC;
 
   const loadingTask = pdfjs.getDocument({
     data,
