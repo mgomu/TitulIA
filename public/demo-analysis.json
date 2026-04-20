@@ -1,0 +1,1196 @@
+{
+  "es_ctl_valido": true,
+  "razon_rechazo": null,
+  "folio": {
+    "matricula": "001-467517",
+    "orip": "Medellín Sur",
+    "circulo_registral": "001 - MEDELLÍN SUR",
+    "emision": "2021-08-03",
+    "hora_emision": "11:55",
+    "vigencia_dias": 30,
+    "paginas": 10,
+    "pin": "210803403245993600",
+    "turno": "2021-307322",
+    "estado_folio": "activo",
+    "fecha_apertura": "1987-04-21"
+  },
+  "inmueble": {
+    "direccion": "Calle 16 # 32 - 37, Paraje Loma de los Velásques, El Poblado",
+    "cedula_catastral": "050010103091500030037000000000",
+    "nupre": null,
+    "departamento": "Antioquia",
+    "municipio": "Medellín",
+    "vereda_barrio": "Medellín",
+    "destinacion": "vivienda",
+    "area_lote_m2": null,
+    "area_construida_m2": null,
+    "area_privada_m2": null,
+    "coeficiente": null,
+    "linderos": "Tomar linderos del documento. Escritura #4553 de 20-12-1944 Notaría 2 de Medellín."
+  },
+  "cadena_titulares": [
+    {
+      "desde_anotacion": 1,
+      "titular": "ECHEVERRI VDA. DE HOYOS EMILIA / ESCOBAR DE ESCOBAR SUSANA",
+      "identificacion": null,
+      "desde_fecha": "1945-06-21",
+      "hasta_fecha": "1995-01-06"
+    },
+    {
+      "desde_anotacion": 4,
+      "titular": "ESCOBAR ESCOBAR CARLOS ALBERTO / ESCOBAR ESCOBAR FABIO DE JESUS / ESCOBAR ESCOBAR FRANCISCO DE PAULA / ESCOBAR ESCOBAR HERNANDO DE JESUS / ESCOBAR ESCOBAR JOSE GUILLERMO / ESCOBAR ESCOBAR JOSE LUIS / ESCOBAR ESCOBAR MARIA GABRIELA / ESCOBAR ESCOBAR MARIA LUCIA / ESCOBAR ESCOBAR MARIA TERESA",
+      "identificacion": null,
+      "desde_fecha": "1995-01-06",
+      "hasta_fecha": null
+    }
+  ],
+  "anotaciones": [
+    {
+      "n": 1,
+      "fecha": "1945-06-21",
+      "radicacion": "87-27141",
+      "documento": "Escritura 4553 del 20-12-1944 Notaría 2 de Medellín",
+      "tipo": "adjudicacion",
+      "especificacion_raw": "106 ADJUDICACION POR LIQUIDACION DE LA COMUNIDAD",
+      "valor_acto": null,
+      "de": [
+        {
+          "nombre": "ECHEVERRI VDA. DE HOYOS EMILIA",
+          "identificacion": null,
+          "es_titular_actual": false
+        },
+        {
+          "nombre": "ESCOBAR DE ESCOBAR SUSANA",
+          "identificacion": null,
+          "es_titular_actual": false
+        }
+      ],
+      "a": [
+        {
+          "nombre": "ESCOBAR DE ESCOBAR SUSANA",
+          "identificacion": null,
+          "es_titular_actual": false
+        }
+      ],
+      "cancela_anotacion": null,
+      "cancelada_por_anotacion": null,
+      "severidad": "info",
+      "nota": "Adjudicación por liquidación de comunidad hereditaria."
+    },
+    {
+      "n": 2,
+      "fecha": "1987-04-20",
+      "radicacion": "87-27141",
+      "documento": "Resolución 252 del 30-10-1985 INVAL de Medellín",
+      "tipo": "otro",
+      "especificacion_raw": "430 VALORIZACION PLAN DE OBRAS N. 358",
+      "valor_acto": 328982.49,
+      "de": [
+        {
+          "nombre": "INSTITUTO METROPOLITANO DE VALORIZACION DE MEDELLIN",
+          "identificacion": null,
+          "es_titular_actual": false
+        }
+      ],
+      "a": [
+        {
+          "nombre": "ESCOBAR DE ESCOBAR SUSANA",
+          "identificacion": null,
+          "es_titular_actual": false
+        }
+      ],
+      "cancela_anotacion": null,
+      "cancelada_por_anotacion": 3,
+      "severidad": "info",
+      "nota": "Valorización Plan de Obras cancelada por anotación 3 en 1995."
+    },
+    {
+      "n": 3,
+      "fecha": "1995-01-06",
+      "radicacion": "1995-1051",
+      "documento": "Oficio 0 del 04-01-1995 INVAL de Medellín",
+      "tipo": "otro",
+      "especificacion_raw": "780 CANCELACION GRAVAMEN DE VALORIZACION",
+      "valor_acto": null,
+      "de": [
+        {
+          "nombre": "INSTITUTO METROPOLITANO DE VALORIZACION DE MEDELLIN",
+          "identificacion": null,
+          "es_titular_actual": false
+        }
+      ],
+      "a": [
+        {
+          "nombre": "ESCOBAR DE ESCOBAR SUSANA",
+          "identificacion": null,
+          "es_titular_actual": false
+        }
+      ],
+      "cancela_anotacion": 2,
+      "cancelada_por_anotacion": null,
+      "severidad": "info",
+      "nota": "Cancelación de gravamen de valorización."
+    },
+    {
+      "n": 4,
+      "fecha": "1995-01-06",
+      "radicacion": "1995-1052",
+      "documento": "Escritura 2146 del 15-12-1994 Notaría 3 de Envigado",
+      "tipo": "sucesion",
+      "especificacion_raw": "150 ADJUDICACION POR SUCESION",
+      "valor_acto": 21100000,
+      "de": [
+        {
+          "nombre": "ESCOBAR DE ESCOBAR SUSANA",
+          "identificacion": null,
+          "es_titular_actual": false
+        },
+        {
+          "nombre": "ESCOBAR VELASQUEZ EZEQUIEL",
+          "identificacion": null,
+          "es_titular_actual": false
+        }
+      ],
+      "a": [
+        {
+          "nombre": "ESCOBAR ESCOBAR CARLOS ALBERTO",
+          "identificacion": "2344440.40",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "ESCOBAR ESCOBAR FABIO DE JESUS",
+          "identificacion": "2344440.40",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "ESCOBAR ESCOBAR FRANCISCO DE PAULA",
+          "identificacion": "2344440.40",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "ESCOBAR ESCOBAR HERNANDO DE JESUS",
+          "identificacion": "2344440.40",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "ESCOBAR ESCOBAR JOSE GUILLERMO",
+          "identificacion": "2344440.40",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "ESCOBAR ESCOBAR JOSE LUIS",
+          "identificacion": "2344440.40",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "ESCOBAR ESCOBAR MARIA GABRIELA",
+          "identificacion": "2344440.40",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "ESCOBAR ESCOBAR MARIA LUCIA",
+          "identificacion": "2344440.40",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "ESCOBAR ESCOBAR MARIA TERESA",
+          "identificacion": "2344440.40",
+          "es_titular_actual": true
+        }
+      ],
+      "cancela_anotacion": null,
+      "cancelada_por_anotacion": null,
+      "severidad": "info",
+      "nota": "Adjudicación por sucesión a 9 herederos en partes iguales."
+    },
+    {
+      "n": 5,
+      "fecha": "1999-03-24",
+      "radicacion": "1999-15329",
+      "documento": "Escritura 0735 del 12-03-1999 Notaría 1 de Envigado",
+      "tipo": "hipoteca",
+      "especificacion_raw": "210 HIPOTECA DERECHO",
+      "valor_acto": 7000000,
+      "de": [
+        {
+          "nombre": "ESCOBAR ESCOBAR JOSE LUIS",
+          "identificacion": "3337451",
+          "es_titular_actual": true
+        }
+      ],
+      "a": [
+        {
+          "nombre": "LIDA DEL ROSARIO GIRALDO ATEHORTUA O JOSE EMILIO GIRALDO ATEHORTUA",
+          "identificacion": null,
+          "es_titular_actual": false
+        }
+      ],
+      "cancela_anotacion": null,
+      "cancelada_por_anotacion": null,
+      "severidad": "advertencia",
+      "nota": "Hipoteca por $7.000.000 vigente sobre derecho de JOSE LUIS."
+    },
+    {
+      "n": 6,
+      "fecha": "1999-03-24",
+      "radicacion": "1999-15331",
+      "documento": "Escritura 0821 del 18-03-1999 Notaría 1 de Envigado",
+      "tipo": "hipoteca",
+      "especificacion_raw": "210 HIPOTECA DERECHO",
+      "valor_acto": 6000000,
+      "de": [
+        {
+          "nombre": "ESCOBAR ESCOBAR MARIA LUCIA",
+          "identificacion": "21385709",
+          "es_titular_actual": true
+        }
+      ],
+      "a": [
+        {
+          "nombre": "LIDA DEL ROSARIO GIRALDO ATEHORTUA O JOSE EMILIO GIRALDO ATEHORTUA",
+          "identificacion": null,
+          "es_titular_actual": false
+        }
+      ],
+      "cancela_anotacion": null,
+      "cancelada_por_anotacion": null,
+      "severidad": "advertencia",
+      "nota": "Hipoteca por $6.000.000 vigente sobre derecho de MARIA LUCIA."
+    },
+    {
+      "n": 7,
+      "fecha": "2004-03-18",
+      "radicacion": "2004-17187",
+      "documento": "Oficio 278 del 25-02-2004 Juzgado 7 Civil Municipal de Medellín",
+      "tipo": "embargo_ejecutivo",
+      "especificacion_raw": "0430 EMBARGO EJECUTIVO DERECHOS DE CUOTA",
+      "valor_acto": null,
+      "de": [
+        {
+          "nombre": "ECHAVARRIA GONZALEZ, FANNY",
+          "identificacion": null,
+          "es_titular_actual": false
+        }
+      ],
+      "a": [
+        {
+          "nombre": "ESCOBAR ESCOBAR, JOSE LUIS",
+          "identificacion": null,
+          "es_titular_actual": true
+        }
+      ],
+      "cancela_anotacion": null,
+      "cancelada_por_anotacion": 23,
+      "severidad": "critica",
+      "nota": "Embargo ejecutivo vigente desde 2004, cancelado en 2020."
+    },
+    {
+      "n": 8,
+      "fecha": "2007-06-27",
+      "radicacion": "2007-45850",
+      "documento": "Escritura 1158 del 08-06-2007 Notaría 3 de Envigado",
+      "tipo": "sucesion",
+      "especificacion_raw": "0301 ADJUDICACION SUCESION DERECHO DE CUOTA 11.111% ADICION A LA ESC. 1432 DEL 31-08-1998 NOT.3 DE ENVIGADO",
+      "valor_acto": 26314736.85,
+      "de": [
+        {
+          "nombre": "ESCOBAR ESCOBAR FABIO DE JESUS",
+          "identificacion": "562479",
+          "es_titular_actual": false
+        }
+      ],
+      "a": [
+        {
+          "nombre": "GRAJALES DE ESCOBAR ONESIMA DEL SOCORRO",
+          "identificacion": "21649855",
+          "es_titular_actual": true
+        }
+      ],
+      "cancela_anotacion": null,
+      "cancelada_por_anotacion": null,
+      "severidad": "info",
+      "nota": "Adjudicación sucesoral a ONESIMA DEL SOCORRO de 11.111%."
+    },
+    {
+      "n": 9,
+      "fecha": "2008-09-16",
+      "radicacion": "2008-60050",
+      "documento": "Oficio 704PRU del 15-09-2008 Alcaldía de Medellín",
+      "tipo": "embargo_impuestos",
+      "especificacion_raw": "0441 EMBARGO POR IMPUESTOS MUNICIPALES",
+      "valor_acto": null,
+      "de": [
+        {
+          "nombre": "SUBSECRETARIA DE TESORERIA UNIDAD DE COBRO COACTIVO MODULO DE MEDIDAS CAUTELARES",
+          "identificacion": null,
+          "es_titular_actual": false
+        }
+      ],
+      "a": [
+        {
+          "nombre": "ESCOBAR ESCOBAR MARIA LUCIA",
+          "identificacion": "21385709",
+          "es_titular_actual": true
+        }
+      ],
+      "cancela_anotacion": null,
+      "cancelada_por_anotacion": 14,
+      "severidad": "critica",
+      "nota": "Embargo por impuestos municipales cancelado en 2018."
+    },
+    {
+      "n": 10,
+      "fecha": "2012-03-05",
+      "radicacion": "2012-14694",
+      "documento": "Escritura 347 del 24-02-2012 Notaría 2 de Medellín",
+      "tipo": "sucesion",
+      "especificacion_raw": "0301 ADJUDICACION SUCESION DERECHO DE CUOTA DEL 11.111%",
+      "valor_acto": 30485584,
+      "de": [
+        {
+          "nombre": "ESCOBAR ESCOBAR HERNANDO DE JESUS",
+          "identificacion": "545138",
+          "es_titular_actual": false
+        }
+      ],
+      "a": [
+        {
+          "nombre": "ESCOBAR VELASQUEZ ANA MARIA DEL SOCORRO",
+          "identificacion": "42776679",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "ESCOBAR VELASQUEZ ANDRES DE JESUS",
+          "identificacion": "98546742",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "ESCOBAR VELASQUEZ GABRIEL JAIME",
+          "identificacion": "71786039",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "ESCOBAR VELASQUEZ JORGE HERNAN",
+          "identificacion": "98561297",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "ESCOBAR VELASQUEZ JOSE MIGUEL",
+          "identificacion": "71786028",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "ESCOBAR VELASQUEZ JUAN CARLOS",
+          "identificacion": "71608640",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "ESCOBAR VELASQUEZ LUIS JAVIER",
+          "identificacion": "70124686",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "ESCOBAR VELASQUEZ MARIA ELENA",
+          "identificacion": "42825691",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "ESCOBAR VELASQUEZ MARIA SUSANA",
+          "identificacion": "42880907",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "ESCOBAR VELASQUEZ OLGA CRISTINA DEL SOCORRO",
+          "identificacion": null,
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "ESCOBAR VELASQUEZ SANTIAGO DE JESUS",
+          "identificacion": "70565251",
+          "es_titular_actual": true
+        }
+      ],
+      "cancela_anotacion": null,
+      "cancelada_por_anotacion": null,
+      "severidad": "info",
+      "nota": "Adjudicación de 11.111% a 11 herederos del causante HERNANDO."
+    },
+    {
+      "n": 11,
+      "fecha": "2015-02-04",
+      "radicacion": "2015-7673",
+      "documento": "Escritura 199 del 29-01-2015 Notaría 17 de Medellín",
+      "tipo": "fiducia",
+      "especificacion_raw": "0313 CONSTITUCION DE FIDEICOMISO CIVIL DERECHO DE (11.111%)",
+      "valor_acto": null,
+      "de": [
+        {
+          "nombre": "ESCOBAR ESCOBAR MARIA GABRIELA",
+          "identificacion": "21385725",
+          "es_titular_actual": true
+        }
+      ],
+      "a": [
+        {
+          "nombre": "ESCOBAR ESCOBAR MARIA TERESA",
+          "identificacion": "32400717",
+          "es_titular_actual": false
+        }
+      ],
+      "cancela_anotacion": null,
+      "cancelada_por_anotacion": 26,
+      "severidad": "advertencia",
+      "nota": "Fideicomiso civil de 11.111% cancelado en 2021."
+    },
+    {
+      "n": 12,
+      "fecha": "2015-09-18",
+      "radicacion": "2015-70455",
+      "documento": "Oficio 1046 del 18-09-2015 FONVALMED de Medellín",
+      "tipo": "otro",
+      "especificacion_raw": "0212 VALORIZACION ESTE Y OTROS",
+      "valor_acto": null,
+      "de": [
+        {
+          "nombre": "FONDO DE VALORIZACION DEL MUNICIPIO DE MEDELLIN-FONVALMED",
+          "identificacion": null,
+          "es_titular_actual": false
+        }
+      ],
+      "a": [],
+      "cancela_anotacion": null,
+      "cancelada_por_anotacion": 15,
+      "severidad": "info",
+      "nota": "Valorización cancelada en 2018."
+    },
+    {
+      "n": 13,
+      "fecha": "2016-10-24",
+      "radicacion": "2016-82790",
+      "documento": "Escritura 2675 del 16-09-2016 Notaría 8 de Medellín",
+      "tipo": "sucesion",
+      "especificacion_raw": "0301 ADJUDICACION SUCESION DERECHO DE CUOTA 11.111%",
+      "valor_acto": 35340980,
+      "de": [
+        {
+          "nombre": "ESCOBAR ESCOBAR JOSE GUILLERMO",
+          "identificacion": "717930",
+          "es_titular_actual": false
+        }
+      ],
+      "a": [
+        {
+          "nombre": "ESCOBAR ESCOBAR FRANCISCO DE PAULA",
+          "identificacion": "545008",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "ESCOBAR ESCOBAR JOSE LUIS",
+          "identificacion": "3337451",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "ESCOBAR ESCOBAR MARIA GABRIELA",
+          "identificacion": "21385725",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "ESCOBAR ESCOBAR MARIA TERESA",
+          "identificacion": "32400717",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "ESCOBAR PAREJA BEATRIZ HELENA",
+          "identificacion": "42866242",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "ESCOBAR PAREJA CARLOS ALBERTO",
+          "identificacion": "70554309",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "ESCOBAR PAREJA CLARA LIA",
+          "identificacion": "42899805",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "ESCOBAR PAREJA JUAN GUILLERMO",
+          "identificacion": "98541331",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "ESCOBAR PAREJA MARIA EUGENIA",
+          "identificacion": "42866006",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "ESCOBAR PAREJA MONICA CECILIA",
+          "identificacion": "42880886",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "ESCOBAR PAREJA RUBEN DARIO",
+          "identificacion": "70550167",
+          "es_titular_actual": true
+        }
+      ],
+      "cancela_anotacion": null,
+      "cancelada_por_anotacion": null,
+      "severidad": "info",
+      "nota": "Adjudicación de 11.111% a 11 herederos con porcentajes asignados."
+    },
+    {
+      "n": 14,
+      "fecha": "2018-02-07",
+      "radicacion": "2018-9068",
+      "documento": "Oficio 2967AVVC del 11-08-2017 Alcaldía de Medellín",
+      "tipo": "otro",
+      "especificacion_raw": "0842 CANCELACION PROVIDENCIA ADMINISTRATIVA DE EMBARGO",
+      "valor_acto": null,
+      "de": [
+        {
+          "nombre": "MUNICIPIO DE MEDELLIN",
+          "identificacion": "8909052111",
+          "es_titular_actual": false
+        }
+      ],
+      "a": [
+        {
+          "nombre": "ESCOBAR ESCOBAR MARIA LUCIA",
+          "identificacion": "21385709",
+          "es_titular_actual": true
+        }
+      ],
+      "cancela_anotacion": 9,
+      "cancelada_por_anotacion": null,
+      "severidad": "info",
+      "nota": "Cancelación de embargo por impuestos municipales."
+    },
+    {
+      "n": 15,
+      "fecha": "2018-02-27",
+      "radicacion": "2018-15338",
+      "documento": "Oficio 2864 del 23-02-2018 FONVALMED de Medellín",
+      "tipo": "otro",
+      "especificacion_raw": "0842 CANCELACION PROVIDENCIA ADMINISTRATIVA DE VALORIZACION (RESOLUCION 094 DE 2014)",
+      "valor_acto": null,
+      "de": [
+        {
+          "nombre": "FONDO DE VALORIZACION DE MEDELLIN - FONVALMED",
+          "identificacion": "900.158.929-0",
+          "es_titular_actual": false
+        }
+      ],
+      "a": [],
+      "cancela_anotacion": 12,
+      "cancelada_por_anotacion": null,
+      "severidad": "info",
+      "nota": "Cancelación de gravamen de valorización."
+    },
+    {
+      "n": 16,
+      "fecha": "2018-05-04",
+      "radicacion": "2018-34236",
+      "documento": "Escritura 3246 del 30-11-2017 Notaría 17 de Medellín",
+      "tipo": "fiducia",
+      "especificacion_raw": "0313 CONSTITUCION DE FIDEICOMISO CIVIL DERECHO DEL 3,28%",
+      "valor_acto": null,
+      "de": [
+        {
+          "nombre": "ESCOBAR ESCOBAR MARIA GABRIELA",
+          "identificacion": "21385725",
+          "es_titular_actual": true
+        }
+      ],
+      "a": [
+        {
+          "nombre": "ESCOBAR ESCOBAR MARIA GABRIELA",
+          "identificacion": "21385725",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "ESCOBAR GRAJALES, PIEDAD CECILIA",
+          "identificacion": "43722024",
+          "es_titular_actual": false
+        },
+        {
+          "nombre": "ESCOBAR VELASQUEZ LUIS JAVIER",
+          "identificacion": "70124686",
+          "es_titular_actual": false
+        },
+        {
+          "nombre": "ESCOBAR VELASQUEZ MARIA SUSANA",
+          "identificacion": "42880907",
+          "es_titular_actual": false
+        },
+        {
+          "nombre": "VELEZ ESCOBAR ANGELA MARIA",
+          "identificacion": "42676529",
+          "es_titular_actual": false
+        }
+      ],
+      "cancela_anotacion": null,
+      "cancelada_por_anotacion": 27,
+      "severidad": "advertencia",
+      "nota": "Fideicomiso civil de 3.28% cancelado en 2021."
+    },
+    {
+      "n": 17,
+      "fecha": "2019-05-31",
+      "radicacion": "2019-41093",
+      "documento": "Sentencia 114 del 16-08-2017 Juzgado 1 Promiscuo Municipal de El Carmen de Viboral",
+      "tipo": "sucesion",
+      "especificacion_raw": "0301 ADJUDICACION SUCESION DERECHO DE CUOTA DEL 1.010%",
+      "valor_acto": 3308901,
+      "de": [
+        {
+          "nombre": "ESCOBAR VELASQUEZ ANDRES DE JESUS",
+          "identificacion": "98546742",
+          "es_titular_actual": false
+        }
+      ],
+      "a": [
+        {
+          "nombre": "ESCOBAR VALENCIA SANTIAGO",
+          "identificacion": "1020302896",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "ESCOBAR VALENCIA SIMON",
+          "identificacion": "1020319687",
+          "es_titular_actual": true
+        }
+      ],
+      "cancela_anotacion": null,
+      "cancelada_por_anotacion": null,
+      "severidad": "info",
+      "nota": "Adjudicación sucesoral de 1.010% a dos herederos."
+    },
+    {
+      "n": 18,
+      "fecha": "2019-05-31",
+      "radicacion": "2019-41100",
+      "documento": "Auto S.N. del 05-04-2019 Juzgado 1 Promiscuo Municipal de El Carmen de Viboral",
+      "tipo": "aclaracion",
+      "especificacion_raw": "0901 ACLARACION DE LA SENTENCIA 114 DE 16-08-2017 JUZGADO PROMISCUO MUNICIPAL DE EL CARMEN DE VIBORAL EN CUANTO A CITAR EL NUMERO DE IDENTIFICACION DE LOS HEREDEROS Y CITAR EL TITULO DE ADQUISICION CORRECTAMENTE DE UNO DE LOS INMUEBLES",
+      "valor_acto": null,
+      "de": [
+        {
+          "nombre": "JUZGADO PROMISCUO MUNICIPAL DE EL CARMEN DE VIBORAL",
+          "identificacion": null,
+          "es_titular_actual": false
+        }
+      ],
+      "a": [],
+      "cancela_anotacion": null,
+      "cancelada_por_anotacion": null,
+      "severidad": "info",
+      "nota": "Aclaración sobre números de identificación y títulos de adquisición."
+    },
+    {
+      "n": 19,
+      "fecha": "2019-07-31",
+      "radicacion": "2019-57327",
+      "documento": "Escritura 1818 del 23-07-2019 Notaría 17 de Medellín",
+      "tipo": "fiducia",
+      "especificacion_raw": "0313 CONSTITUCION DE FIDEICOMISO CIVIL 15.4622222222% CONSERVANDO LA CALIDAD DE PROPIETARIA FIDUCIARIA SOBRE EL 1.011111111%",
+      "valor_acto": null,
+      "de": [
+        {
+          "nombre": "ESCOBAR ESCOBAR MARIA GABRIELA",
+          "identificacion": "21385725",
+          "es_titular_actual": true
+        }
+      ],
+      "a": [
+        {
+          "nombre": "ESCOBAR ESCOBAR MARIA TERESA",
+          "identificacion": "32400717",
+          "es_titular_actual": true
+        }
+      ],
+      "cancela_anotacion": null,
+      "cancelada_por_anotacion": 28,
+      "severidad": "advertencia",
+      "nota": "Fideicomiso de 15.46% cancelado en 2021."
+    },
+    {
+      "n": 20,
+      "fecha": "2020-02-21",
+      "radicacion": "2020-12881",
+      "documento": "Escritura 145 del 27-01-2020 Notaría 1 de Envigado",
+      "tipo": "sucesion",
+      "especificacion_raw": "0301 ADJUDICACION SUCESION DERECHO DE CUOTA DEL 11.111%",
+      "valor_acto": 38618000,
+      "de": [
+        {
+          "nombre": "ESCOBAR ESCOBAR CARLOS ALBERTO",
+          "identificacion": "545710",
+          "es_titular_actual": false
+        },
+        {
+          "nombre": "PAREJA ARANGO LUZ FABIOLA",
+          "identificacion": null,
+          "es_titular_actual": false
+        }
+      ],
+      "a": [
+        {
+          "nombre": "ESCOBAR PAREJA BEATRIZ ELENA",
+          "identificacion": "42.866.242",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "ESCOBAR PAREJA CARLOS ALBERTO",
+          "identificacion": "70554309",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "ESCOBAR PAREJA CLARA LIA",
+          "identificacion": "42899805",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "ESCOBAR PAREJA JUAN GUILLERMO",
+          "identificacion": "98541331",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "ESCOBAR PAREJA MARIA EUGENIA",
+          "identificacion": "42866006",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "ESCOBAR PAREJA MONICA CECILIA",
+          "identificacion": "42880886",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "ESCOBAR PAREJA RUBEN DARIO",
+          "identificacion": "70550167",
+          "es_titular_actual": true
+        }
+      ],
+      "cancela_anotacion": null,
+      "cancelada_por_anotacion": null,
+      "severidad": "info",
+      "nota": "Adjudicación de 11.111% a 7 herederos de CARLOS ALBERTO."
+    },
+    {
+      "n": 21,
+      "fecha": "2020-05-28",
+      "radicacion": "2020-25382",
+      "documento": "Escritura 5834 del 31-12-2019 Notaría 19 de Medellín",
+      "tipo": "sucesion",
+      "especificacion_raw": "0301 ADJUDICACION SUCESION DERECHO DE CUOTA",
+      "valor_acto": 38617947,
+      "de": [
+        {
+          "nombre": "ESCOBAR ESCOBAR LUCIA",
+          "identificacion": "21385709",
+          "es_titular_actual": false
+        },
+        {
+          "nombre": "VELEZ ESCOBAR OMAR MARINO",
+          "identificacion": "8221145",
+          "es_titular_actual": false
+        }
+      ],
+      "a": [
+        {
+          "nombre": "VELEZ ESCOBAR ADOLFO LEON",
+          "identificacion": "15501765",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "VELEZ ESCOBAR ADRIANA CECILIA",
+          "identificacion": "42681328",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "VELEZ ESCOBAR ANGELA MARIA",
+          "identificacion": "42676529",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "VELEZ ESCOBAR JAVIER HUMBERTO",
+          "identificacion": "70070289",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "VELEZ ESCOBAR YOLANDA DE JESUS",
+          "identificacion": "42677007",
+          "es_titular_actual": true
+        }
+      ],
+      "cancela_anotacion": null,
+      "cancelada_por_anotacion": null,
+      "severidad": "info",
+      "nota": "Adjudicación a 5 herederos de ESCOBAR LUCIA y VELEZ OMAR."
+    },
+    {
+      "n": 22,
+      "fecha": "2020-05-28",
+      "radicacion": "2020-25384",
+      "documento": "Escritura 1091 del 11-03-2020 Notaría 19 de Medellín",
+      "tipo": "aclaracion",
+      "especificacion_raw": "0901 ACLARACION A LA ESCRITURA 5834 DEL 31-12-2019 DE LA NOTARIA 19 DE MEDELLIN EN CUANTO AL NOMBRE CORRECTO DE UNA CAUSANTE",
+      "valor_acto": null,
+      "de": [
+        {
+          "nombre": "VELEZ ESCOBAR ADOLFO LEON",
+          "identificacion": "15501765",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "VELEZ ESCOBAR ADRIANA CECILIA",
+          "identificacion": "42681328",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "VELEZ ESCOBAR ANGELA MARIA",
+          "identificacion": "42676529",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "VELEZ ESCOBAR JAVIER HUMBERTO",
+          "identificacion": "70070289",
+          "es_titular_actual": true
+        },
+        {
+          "nombre": "VELEZ ESCOBAR YOLANDA DE JESUS",
+          "identificacion": "42677007",
+          "es_titular_actual": true
+        }
+      ],
+      "a": [],
+      "cancela_anotacion": null,
+      "cancelada_por_anotacion": null,
+      "severidad": "info",
+      "nota": "Aclaración sobre nombre correcto de causante."
+    },
+    {
+      "n": 23,
+      "fecha": "2020-09-23",
+      "radicacion": "2020-54178",
+      "documento": "Oficio 9638 del 07-09-2020 Juzgado 4 Civil Municipal de Ejecución de Medellín",
+      "tipo": "otro",
+      "especificacion_raw": "0841 CANCELACION PROVIDENCIA JUDICIAL DE EMBARGO",
+      "valor_acto": null,
+      "de": [
+        {
+          "nombre": "ECHAVARRIA GONZALEZ FANNY",
+          "identificacion": "21366368",
+          "es_titular_actual": false
+        }
+      ],
+      "a": [
+        {
+          "nombre": "ESCOBAR ESCOBAR JOSE LUIS",
+          "identificacion": "3337451",
+          "es_titular_actual": true
+        }
+      ],
+      "cancela_anotacion": 7,
+      "cancelada_por_anotacion": null,
+      "severidad": "info",
+      "nota": "Cancelación de embargo ejecutivo de 2004."
+    },
+    {
+      "n": 24,
+      "fecha": "2020-11-05",
+      "radicacion": "2020-54178",
+      "documento": "Escritura 4510 del 15-09-2020 Notaría 18 de Medellín",
+      "tipo": "sucesion",
+      "especificacion_raw": "0301 ADJUDICACION SUCESION DERECHO DE CUOTA DEL 11.11",
+      "valor_acto": 39776491,
+      "de": [
+        {
+          "nombre": "GRAJALES DE ESCOBAR ONESIMA DEL SOCORRO",
+          "identificacion": "21649855",
+          "es_titular_actual": false
+        }
+      ],
+      "a": [
+        {
+          "nombre": "ESCOBAR GRAJALES LUIS FERNANDO DE JESUS",
+          "identificacion": "6788339",
+          "es_titular_actual": true
+        }
+      ],
+      "cancela_anotacion": null,
+      "cancelada_por_anotacion": null,
+      "severidad": "info",
+      "nota": "Adjudicación de 11.11% a LUIS FERNANDO heredero de ONESIMA."
+    },
+    {
+      "n": 25,
+      "fecha": "2021-02-09",
+      "radicacion": "2021-7226",
+      "documento": "Escritura 11846 del 03-12-2020 Notaría 15 de Medellín",
+      "tipo": "compraventa",
+      "especificacion_raw": "0307 COMPRAVENTA DERECHOS DE CUOTA DERECHO DEL 23.3099%",
+      "valor_acto": 192492741,
+      "de": [
+        {
+          "nombre": "ESCOBAR ESCOBAR JOSE LUIS",
+          "identificacion": "3337451",
+          "es_titular_actual": false
+        },
+        {
+          "nombre": "ESCOBAR GRAJALES LUIS FERNANDO",
+          "identificacion": "6.788.339",
+          "es_titular_actual": false
+        }
+      ],
+      "a": [
+        {
+          "nombre": "JAVIER LONDOÑO S.A.S",
+          "identificacion": "890.909.034-2",
+          "es_titular_actual": true
+        }
+      ],
+      "cancela_anotacion": null,
+      "cancelada_por_anotacion": null,
+      "severidad": "info",
+      "nota": "Compraventa de 23.31% a JAVIER LONDOÑO S.A.S."
+    },
+    {
+      "n": 26,
+      "fecha": "2021-03-04",
+      "radicacion": "2021-15341",
+      "documento": "Escritura 10703 del 13-11-2020 Notaría 15 de Medellín",
+      "tipo": "otro",
+      "especificacion_raw": "0843 CANCELACION POR VOLUNTAD DE LAS PARTES DE FIDEICOMISO CIVIL-DCHO",
+      "valor_acto": null,
+      "de": [
+        {
+          "nombre": "ESCOBAR ESCOBAR MARIA GABRIELA",
+          "identificacion": "21385725",
+          "es_titular_actual": true
+        }
+      ],
+      "a": [],
+      "cancela_anotacion": 11,
+      "cancelada_por_anotacion": null,
+      "severidad": "info",
+      "nota": "Cancelación de fideicomiso civil anotación 11."
+    },
+    {
+      "n": 27,
+      "fecha": "2021-03-04",
+      "radicacion": "2021-15341",
+      "documento": "Escritura 10703 del 13-11-2020 Notaría 15 de Medellín",
+      "tipo": "otro",
+      "especificacion_raw": "0843 CANCELACION POR VOLUNTAD DE LAS PARTES DE FIDEICOMISO CIVIL-DCHO",
+      "valor_acto": null,
+      "de": [
+        {
+          "nombre": "ESCOBAR ESCOBAR MARIA GABRIELA",
+          "identificacion": "21385725",
+          "es_titular_actual": true
+        }
+      ],
+      "a": [],
+      "cancela_anotacion": 16,
+      "cancelada_por_anotacion": null,
+      "severidad": "info",
+      "nota": "Cancelación de fideicomiso civil anotación 16."
+    },
+    {
+      "n": 28,
+      "fecha": "2021-03-04",
+      "radicacion": "2021-15341",
+      "documento": "Escritura 10703 del 13-11-2020 Notaría 15 de Medellín",
+      "tipo": "otro",
+      "especificacion_raw": "0843 CANCELACION POR VOLUNTAD DE LAS PARTES DE FIDEICOMISO CIVIL-DCHO",
+      "valor_acto": null,
+      "de": [
+        {
+          "nombre": "ESCOBAR ESCOBAR MARIA GABRIELA",
+          "identificacion": "21385725",
+          "es_titular_actual": true
+        }
+      ],
+      "a": [],
+      "cancela_anotacion": 19,
+      "cancelada_por_anotacion": null,
+      "severidad": "info",
+      "nota": "Cancelación de fideicomiso civil anotación 19."
+    },
+    {
+      "n": 29,
+      "fecha": "2021-03-04",
+      "radicacion": "2021-15341",
+      "documento": "Escritura 10703 del 13-11-2020 Notaría 15 de Medellín",
+      "tipo": "compraventa",
+      "especificacion_raw": "0307 COMPRAVENTA DERECHOS DE CUOTA DERECHO DEL 74.667233067%",
+      "valor_acto": 616602011,
+      "de": [
+        {
+          "nombre": "ESCOBAR ESCOBAR FRANCISCO DE PAULA",
+          "identificacion": "545008",
+          "es_titular_actual": false
+        },
+        {
+          "nombre": "ESCOBAR ESCOBAR MARIA GABRIELA",
+          "identificacion": "21385725",
+          "es_titular_actual": false
+        },
+        {
+          "nombre": "ESCOBAR ESCOBAR MARIA TERESA",
+          "identificacion": "32400717",
+          "es_titular_actual": false
+        },
+        {
+          "nombre": "ESCOBAR PAREJA BEATRIZ ELENA",
+          "identificacion": "42.866.242",
+          "es_titular_actual": false
+        },
+        {
+          "nombre": "ESCOBAR PAREJA CARLOS ALBERTO",
+          "identificacion": "70554309",
+          "es_titular_actual": false
+        },
+        {
+          "nombre": "ESCOBAR PAREJA CLARA LIA",
+          "identificacion": "42899805",
+          "es_titular_actual": false
+        },
+        {
+          "nombre": "ESCOBAR PAREJA JUAN GUILLERMO",
+          "identificacion": "98541331",
+          "es_titular_actual": false
+        },
+        {
+          "nombre": "ESCOBAR PAREJA MARIA EUGENIA",
+          "identificacion": "42866006",
+          "es_titular_actual": false
+        },
+        {
+          "nombre": "ESCOBAR PAREJA MONICA CECILIA",
+          "identificacion": "42880886",
+          "es_titular_actual": false
+        },
+        {
+          "nombre": "ESCOBAR PAREJA RUBEN DARIO",
+          "identificacion": "70550167",
+          "es_titular_actual": false
+        },
+        {
+          "nombre": "ESCOBAR VELASQUEZ ANA MARIA DEL SOCORRO",
+          "identificacion": "42776679",
+          "es_titular_actual": false
+        },
+        {
+          "nombre": "ESCOBAR VELASQUEZ GABRIEL JAIME",
+          "identificacion": "71786039",
+          "es_titular_actual": false
+        },
+        {
+          "nombre": "ESCOBAR VELASQUEZ JOSE MIGUEL",
+          "identificacion": "71786028",
+          "es_titular_actual": false
+        },
+        {
+          "nombre": "ESCOBAR VELASQUEZ JUAN CARLOS",
+          "identificacion": "71608640",
+          "es_titular_actual": false
+        },
+        {
+          "nombre": "ESCOBAR VELASQUEZ LUIS JAVIER",
+          "identificacion": "70124686",
+          "es_titular_actual": false
+        },
+        {
+          "nombre": "ESCOBAR VELASQUEZ MARIA ELENA",
+          "identificacion": "42825691",
+          "es_titular_actual": false
+        },
+        {
+          "nombre": "ESCOBAR VELASQUEZ MARIA SUSANA",
+          "identificacion": "42880907",
+          "es_titular_actual": false
+        },
+        {
+          "nombre": "ESCOBAR VELASQUEZ OLGA CRISTINA DEL SOCORRO",
+          "identificacion": "43.723.433",
+          "es_titular_actual": false
+        },
+        {
+          "nombre": "ESCOBAR VELASQUEZ SANTIAGO DE JESUS",
+          "identificacion": "70565251",
+          "es_titular_actual": false
+        },
+        {
+          "nombre": "VELEZ ESCOBAR ADOLFO LEON",
+          "identificacion": "15501765",
+          "es_titular_actual": false
+        },
+        {
+          "nombre": "VELEZ ESCOBAR ADRIANA CECILIA",
+          "identificacion": "42681328",
+          "es_titular_actual": false
+        },
+        {
+          "nombre": "VELEZ ESCOBAR ANGELA MARIA",
+          "identificacion": "42676529",
+          "es_titular_actual": false
+        },
+        {
+          "nombre": "VELEZ ESCOBAR JAVIER HUMBERTO",
+          "identificacion": "70070289",
+          "es_titular_actual": false
+        },
+        {
+          "nombre": "VELEZ ESCOBAR YOLANDA DE JESUS",
+          "identificacion": "42677007",
+          "es_titular_actual": false
+        }
+      ],
+      "a": [
+        {
+          "nombre": "JAVIER LONDOÑO S.A.S",
+          "identificacion": "890.909.034-2",
+          "es_titular_actual": true
+        }
+      ],
+      "cancela_anotacion": null,
+      "cancelada_por_anotacion": null,
+      "severidad": "info",
+      "nota": "Compraventa de 74.67% a JAVIER LONDOÑO S.A.S por 25 vendedores."
+    }
+  ],
+  "hallazgos": {
+    "gravamenes": [
+      {
+        "titulo": "Hipotecas vigentes",
+        "detalle": "Dos hipotecas sobre derechos de los copropietarios vigentes desde 1999: hipoteca a favor de Lida del Rosario Giraldo/José Emilio Giraldo por $7M (anotación 5) y por $6M (anotación 6). Acreedor y cuantía identificados.",
+        "anotaciones_ref": [
+          5,
+          6
+        ],
+        "severidad": "advertencia",
+        "vigente": true
+      }
+    ],
+    "limitaciones": [],
+    "cautelares": [],
+    "falsa_tradicion": []
+  },
+  "verdict": {
+    "nivel": "apto_reservas",
+    "resumen": "Inmueble con títulos claros y cadena de tradición bien documentada. Dos hipotecas vigentes desde 1999 sobre derechos de copropietarios (anotaciones 5 y 6) por montos moderados e identificados. Todos los embargos previos (ejecutivo 2004, impuestos 2008) fueron cancelados. Situación registral manejable mediante levantamiento de hipotecas.",
+    "cargas_vigentes": [
+      "Hipoteca anotación 5: $7.000.000 a favor de Lida del Rosario Giraldo/José Emilio Giraldo sobre derecho de José Luis Escobar",
+      "Hipoteca anotación 6: $6.000.000 a favor de Lida del Rosario Giraldo/José Emilio Giraldo sobre derecho de María Lucía Escobar"
+    ],
+    "recomendaciones": [
+      "Verificar estado de las hipotecas (anotaciones 5 y 6) con el acreedor para proceder a su cancelación o refinanciación.",
+      "Obtener certificado de libertad y paz de ambas hipotecas antes de formalizar transacción.",
+      "Solicitar acta de compensación si hay compraventa múltiple (25 vendedores en anotación 29).",
+      "Verificar que JAVIER LONDOÑO S.A.S sea titular actual del 97.98% (anotaciones 25+29)."
+    ]
+  }
+}
