@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>titula · Estudio de Títulos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Genera estudios de títulos a partir de un Certificado de Tradición y Libertad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;450;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-density="normal">
+
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true"></div>
+    <div class="name"><b>titula</b></div>
+  </div>
+  <nav class="crumbs" aria-label="Ruta">
+    <span>Expedientes</span>
+    <span class="sep">/</span>
+    <span class="curr" id="crumb-curr">nuevo</span>
+  </nav>
+  <div class="top-right">
+    <div class="who"><b>Dra. Martínez</b> · T.P. 248.932</div>
+    <div class="density" role="group" aria-label="Densidad">
+      <button data-d="compact">Compacto</button>
+      <button data-d="normal" class="on">Normal</button>
+      <button data-d="comfortable">Cómodo</button>
+    </div>
+  </div>
+</header>
+
+<div class="app">
+
+  <aside class="left" aria-label="Documento fuente y navegación">
+    <div>
+      <div class="section-label">Documento fuente</div>
+      <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Cargar CTL">
+        <svg class="dz-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <path d="M14 2v6h6"/>
+          <path d="M12 18v-6"/>
+          <path d="M9 15l3-3 3 3"/>
+        </svg>
+        <div class="dz-title">Cargar CTL</div>
+        <div class="dz-sub">PDF · click para seleccionar</div>
+      </div>
+
+      <div class="file-chip" id="filechip" hidden>
+        <div class="doc-mini" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <path d="M14 2v6h6"/>
+          </svg>
+        </div>
+        <div class="file-chip-body">
+          <div class="f-name" id="fc-name">CTL_50C-0123456.pdf</div>
+          <div class="f-meta"><span id="fc-size">2.4 MB</span> · <span id="fc-pages">8 pág</span></div>
+        </div>
+        <button class="close" id="fc-close" aria-label="Quitar archivo">×</button>
+      </div>
+
+      <input type="file" id="fileinput" accept="application/pdf" hidden>
+    </div>
+
+    <div>
+      <div class="section-label">Datos detectados</div>
+      <div class="kv">
+        <div class="row"><span class="k">Matrícula</span><span class="v">50C-0123456</span></div>
+        <div class="row"><span class="k">ORIP</span><span class="v">Bogotá Centro</span></div>
+        <div class="row"><span class="k">Emisión</span><span class="v">14 abr 2026</span></div>
+        <div class="row"><span class="k">Vigencia</span><span class="v">28 días</span></div>
+        <div class="row"><span class="k">Anotaciones</span><span class="v">12</span></div>
+        <div class="row"><span class="k">Páginas</span><span class="v">8</span></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label">Índice</div>
+      <nav class="toc" id="toc" aria-label="Secciones del estudio">
+        <a href="#s-res" class="curr"><span>Resumen ejecutivo</span><span class="n">I</span></a>
+        <a href="#s-id"><span>Identificación</span><span class="n">II</span></a>
+        <a href="#s-trad"><span>Tradición</span><span class="n">III</span></a>
+        <a href="#s-grav"><span>Gravámenes</span><span class="n">IV</span></a>
+        <a href="#s-lim"><span>Limitaciones</span><span class="n">V</span></a>
+        <a href="#s-caut"><span>Medidas cautelares</span><span class="n">VI</span></a>
+        <a href="#s-fals"><span>Falsa tradición</span><span class="n">VII</span></a>
+        <a href="#s-conc"><span>Conclusión</span><span class="n">VIII</span></a>
+        <a href="#s-firma"><span>Firma</span><span class="n">IX</span></a>
+      </nav>
+    </div>
+  </aside>
+
+  <main class="center">
+
+    <section class="view active" id="view-empty">
+      <div class="empty">
+        <div class="e-card">
+          <h2>Sube un Certificado de Tradición y Libertad para comenzar.</h2>
+          <p>Extraemos la cadena de tradición, detectamos gravámenes, embargos y limitaciones. El estudio se genera automáticamente y es exportable como PDF.</p>
+          <button class="btn primary" id="empty-cta">
+            <span>Cargar CTL</span>
+            <span class="kbd">⌘O</span>
+          </button>
+          <div class="e-hint">Paso 1 · Cargar  ·  Paso 2 · Revisar</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-loading" aria-live="polite">
+      <div class="loading">
+        <div class="l-card">
+          <div class="spin" aria-hidden="true"></div>
+          <h3>Analizando documento</h3>
+          <p>Extrayendo folio, cadena de tradición y anotaciones.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-result">
+      <div class="canvas">
+
+        <article class="doc">
+
+          <header class="doc-masthead">
+            <div class="m-eyebrow">
+              <span class="dotg" aria-hidden="true"></span>
+              Expediente 2026-0482 · Confidencial
+            </div>
+            <h1>Estudio de Títulos</h1>
+            <div class="m-sub">
+              <span>Folio <b>50C-0123456</b></span>
+              <span>ORIP <b>Bogotá Centro</b></span>
+              <span>Elaborado <b>20 abr 2026</b></span>
+            </div>
+          </header>
+
+          <section class="doc-s" id="s-res">
+            <h2>
+              <span class="s-n">I</span>Resumen ejecutivo
+              <span class="s-flags"><span class="flag red"><span class="d"></span>Alto riesgo</span></span>
+            </h2>
+            <p>Del análisis del folio <b>50C-0123456</b>, correspondiente al predio urbano ubicado en <b>Cra. 14 # 85-23, Ap. 402, El Retiro, Bogotá D.C.</b>, se desprende una cadena de tradición <mark class="hi">formalmente completa pero con tres cargas vigentes</mark> que afectan la libre disposición del bien: <mark class="alert">hipoteca abierta a favor de Banco Davivienda</mark>, <mark class="alert">embargo por proceso ejecutivo</mark>, y <mark class="hi">afectación a vivienda familiar</mark>. Se <b>no recomienda</b> la celebración del acto de adquisición sin previo saneamiento de dichas cargas.</p>
+
+            <div class="summary">
+              <div class="cell"><div class="k">Titular actual</div><div class="v sm">E. Ramírez G.</div></div>
+              <div class="cell"><div class="k">Anotaciones</div><div class="v">12</div></div>
+              <div class="cell"><div class="k">Cargas vigentes</div><div class="v red">3</div></div>
+              <div class="cell"><div class="k">Verdicto</div><div class="v sm red">No apto</div></div>
+            </div>
+          </section>
+
+          <section class="doc-s" id="s-id">
+            <h2><span class="s-n">II</span>Identificación del inmueble</h2>
+            <div class="id-grid">
+              <div class="k">Matrícula</div><div class="v">50C-0123456</div>
+              <div class="k">Cédula catastral</div><div class="v">AAA0014820019000</div>
+              <div class="k">Dirección</div><div class="v">Cra. 14 # 85-23, Ap. 402 · El Retiro, Bogotá D.C.</div>
+              <div class="k">Destinación</div><div class="v">Habitacional · Apartamento P.H.</div>
+              <div class="k">Área construida</div><div class="v">112,40 m²</div>
+              <div class="k">Área privada</div><div class="v">98,20 m²</div>
+              <div class="k">Linderos</div><div class="v">Según E.P. 2143 del 12/11/1987, Notaría 12ª de Bogotá.</div>
+              <div class="k">Coeficiente P.H.</div><div class="v">0,84 %</div>
+            </div>
+          </section>
+
+          <section class="doc-s" id="s-trad">
+            <h2>
+              <span class="s-n">III</span>Cadena de tradición
+              <span class="s-flags"><span class="flag neutral">12 anotaciones</span></span>
+            </h2>
+            <p>Anotaciones inscritas en el folio, en orden cronológico, conforme al art. 41 del Decreto 1250 de 1970.</p>
+            <table class="trad">
+              <thead><tr><th class="anot">#</th><th class="yr">Año</th><th>Acto</th><th>De → A</th><th class="doc-col">Documento</th></tr></thead>
+              <tbody>
+                <tr><td class="anot">01</td><td class="yr">1987</td><td class="act">Compraventa</td><td>Constructora Andina S.A. → J. Ramírez M.</td><td class="doc-col">E.P. 2143 N.12</td></tr>
+                <tr><td class="anot">02</td><td class="yr">1988</td><td class="act">Hipoteca (cancelada)</td><td>J. Ramírez M. → Banco Popular</td><td class="doc-col">E.P. 890 N.12</td></tr>
+                <tr><td class="anot">03</td><td class="yr">1995</td><td class="act">Patrimonio Flia. Inembargable</td><td>— → J. Ramírez M.</td><td class="doc-col">E.P. 4210 N.12</td></tr>
+                <tr class="warn"><td class="anot">04</td><td class="yr">1998</td><td class="act">Afectación a vivienda familiar</td><td>— → cónyuges Ramírez-Gómez</td><td class="doc-col">E.P. 1558 N.19</td></tr>
+                <tr><td class="anot">05</td><td class="yr">2004</td><td class="act">Sucesión</td><td>J. Ramírez M. → M. Gómez de R., hijos</td><td class="doc-col">Juzg. 3º Flia.</td></tr>
+                <tr><td class="anot">06</td><td class="yr">2007</td><td class="act">Liquidación soc. conyugal</td><td>herederos → M. Gómez de R.</td><td class="doc-col">Juzg. 3º Flia.</td></tr>
+                <tr><td class="anot">07</td><td class="yr">2012</td><td class="act">Donación</td><td>M. Gómez de R. → L. Ramírez G.</td><td class="doc-col">E.P. 3302 N.7</td></tr>
+                <tr><td class="anot">08</td><td class="yr">2015</td><td class="act">Compraventa</td><td>L. Ramírez G. → E. Ramírez G.</td><td class="doc-col">E.P. 780 N.7</td></tr>
+                <tr class="alert"><td class="anot">09</td><td class="yr">2018</td><td class="act">Hipoteca abierta</td><td>E. Ramírez G. → Banco Davivienda</td><td class="doc-col">E.P. 4567 N.7</td></tr>
+                <tr><td class="anot">10</td><td class="yr">2020</td><td class="act">Aclaración linderos</td><td>—</td><td class="doc-col">Ofc. ORIP</td></tr>
+                <tr class="alert"><td class="anot">11</td><td class="yr">2023</td><td class="act">Embargo ejecutivo</td><td>Juzg. 24 Civil M. Bogotá</td><td class="doc-col">Ofc. 2023-15842</td></tr>
+                <tr><td class="anot">12</td><td class="yr">2024</td><td class="act">Corrección área</td><td>—</td><td class="doc-col">Ofc. ORIP</td></tr>
+              </tbody>
+            </table>
+            <p class="trad-foot">La cadena es formalmente continua desde la anotación 01. No se identifican vacíos ni títulos sin respaldo registral dentro del decenio de análisis.</p>
+          </section>
+
+          <section class="doc-s" id="s-grav">
+            <h2>
+              <span class="s-n">IV</span>Gravámenes vigentes
+              <span class="s-flags"><span class="flag red"><span class="d"></span>1 hipoteca</span></span>
+            </h2>
+            <div class="finding">
+              <div class="f-head">
+                <div>
+                  <div class="f-title">Hipoteca abierta de primer grado</div>
+                  <div class="f-sub">Anotación 09 · 2018</div>
+                </div>
+                <span class="flag red"><span class="d"></span>Vigente</span>
+              </div>
+              <div class="f-body">Constituida mediante <b>E.P. 4567 del 22/08/2018</b>, Notaría 7ª de Bogotá, a favor de <b>Banco Davivienda S.A.</b>, por cuantía indeterminada (hipoteca abierta) para garantizar todas las obligaciones presentes y futuras del deudor. <mark class="alert">No consta inscripción de cancelación</mark>.</div>
+              <div class="f-foot">
+                <span>Acreedor · <b>Davivienda</b></span>
+                <span>Grado · <b>1°</b></span>
+                <span>Cuantía · <b>Abierta</b></span>
+              </div>
+            </div>
+          </section>
+
+          <section class="doc-s" id="s-lim">
+            <h2>
+              <span class="s-n">V</span>Limitaciones al dominio
+              <span class="s-flags"><span class="flag amber"><span class="d"></span>2 vigentes</span></span>
+            </h2>
+            <div class="finding">
+              <div class="f-head">
+                <div>
+                  <div class="f-title">Patrimonio de familia inembargable</div>
+                  <div class="f-sub">Anotación 03 · 1995 · Ley 70 de 1931</div>
+                </div>
+                <span class="flag amber"><span class="d"></span>Vigente</span>
+              </div>
+              <div class="f-body">Inscrito mediante <b>E.P. 4210 de 1995</b>, Notaría 12ª. El predio es inembargable y no puede ser enajenado sin el consentimiento expreso del beneficiario y, según sea el caso, autorización judicial.</div>
+              <div class="f-foot"><span>Levantamiento · <b>Escritura pública cancelatoria</b></span></div>
+            </div>
+            <div class="finding">
+              <div class="f-head">
+                <div>
+                  <div class="f-title">Afectación a vivienda familiar</div>
+                  <div class="f-sub">Anotación 04 · 1998 · Ley 258 de 1996</div>
+                </div>
+                <span class="flag amber"><span class="d"></span>Vigente</span>
+              </div>
+              <div class="f-body">Inscrita mediante <b>E.P. 1558 de 1998</b>, Notaría 19ª. Requiere consentimiento de ambos cónyuges para cualquier acto de disposición. <mark class="hi">Verificar si subsiste la sociedad conyugal o si hubo liquidación con asignación del inmueble</mark>.</div>
+              <div class="f-foot"><span>Levantamiento · <b>Mutuo consentimiento o sentencia</b></span></div>
+            </div>
+          </section>
+
+          <section class="doc-s" id="s-caut">
+            <h2>
+              <span class="s-n">VI</span>Medidas cautelares
+              <span class="s-flags"><span class="flag red"><span class="d"></span>1 embargo</span></span>
+            </h2>
+            <div class="finding">
+              <div class="f-head">
+                <div>
+                  <div class="f-title">Embargo por proceso ejecutivo</div>
+                  <div class="f-sub">Anotación 11 · 2023</div>
+                </div>
+                <span class="flag red"><span class="d"></span>Vigente</span>
+              </div>
+              <div class="f-body">Inscrito por orden del <b>Juzgado 24 Civil Municipal de Bogotá</b>, radicado <b>2023-15842</b>, dentro de proceso ejecutivo singular de mayor cuantía. El gravamen impide la libre disposición y cualquier acto traslaticio requiere el previo desembargo.</div>
+              <div class="f-foot">
+                <span>Autoridad · <b>Juzg. 24 C.M. Bogotá</b></span>
+                <span>Proceso · <b>Ejecutivo singular</b></span>
+              </div>
+            </div>
+          </section>
+
+          <section class="doc-s" id="s-fals">
+            <h2>
+              <span class="s-n">VII</span>Falsa tradición
+              <span class="s-flags"><span class="flag green"><span class="d"></span>No se identifica</span></span>
+            </h2>
+            <p>Revisada la integridad del folio, <b>no se identifican anotaciones de falsa tradición</b> ni actos registrales sin antecedente dominical. La tradición parte de un título matriz (anotación 01) con respaldo escriturario y continúa sin rupturas hasta el titular actual.</p>
+          </section>
+
+          <section class="doc-s" id="s-conc">
+            <h2><span class="s-n">VIII</span>Conclusión y recomendación</h2>
+            <div class="conclusion">
+              <p class="c-verdict">El predio cuenta con una cadena de tradición formalmente completa, pero <em>no se encuentra saneado ni es apto para ser adquirido</em> en las condiciones actuales del folio.</p>
+              <p class="c-intro">Antes de cualquier acto traslaticio deberá gestionarse:</p>
+              <ol>
+                <li><b>Cancelación de la hipoteca abierta</b> a favor de Banco Davivienda (anot. 09). Solicitar paz y salvo y escritura pública cancelatoria debidamente registrada.</li>
+                <li><b>Desembargo</b> del inmueble (anot. 11) previa satisfacción o caución ante el Juzgado 24 Civil Municipal.</li>
+                <li><b>Revisión de la afectación a vivienda familiar</b> (anot. 04) y obtención del consentimiento de ambos cónyuges, o constancia de su disolución.</li>
+                <li>Verificación de paz y salvos de <b>impuesto predial, valorización y administración</b>.</li>
+              </ol>
+            </div>
+          </section>
+
+          <section class="doc-s" id="s-firma">
+            <div class="sig-block">
+              <div class="sig">
+                <div class="sig-name">Dra. Catalina Martínez Ruiz</div>
+                <div class="sig-meta">Abogada · T.P. 248.932<br>Bogotá D.C., 20 de abril de 2026</div>
+              </div>
+              <div class="sig-tag">titula · Estudios de Títulos</div>
+            </div>
+          </section>
+        </article>
+
+        <aside class="note" style="top:520px; left:-220px">
+          Confirmar con E. Ramírez si la hipoteca fue cancelada — pedir paz y salvo Davivienda.
+          <div class="n-author"><span class="n-who"><span class="avatar">CM</span>C. Martínez</span><span class="n-time">14:22</span></div>
+        </aside>
+        <aside class="note right" style="top:1260px; right:-220px">
+          Afectación vivienda familiar aún vigente — ¿estado civil actual del titular?
+          <div class="n-author"><span class="n-who"><span class="avatar">CM</span>C. Martínez</span><span class="n-time">14:31</span></div>
+        </aside>
+        <aside class="note" style="top:1940px; left:-220px">
+          Pedir copia de la sentencia del Juzg. 24 para conocer cuantía y estado.
+          <div class="n-author"><span class="n-who"><span class="avatar">CM</span>C. Martínez</span><span class="n-time">14:38</span></div>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <aside class="right" aria-label="Acciones y alertas">
+    <div>
+      <div class="section-label">Acciones</div>
+      <div class="actions">
+        <button class="btn primary" id="btn-pdf">
+          <span>Descargar estudio</span>
+          <span class="kbd">PDF</span>
+        </button>
+        <button class="btn"><span>Añadir nota</span><span class="kbd">N</span></button>
+        <button class="btn"><span>Firmar</span><span class="kbd">F</span></button>
+        <button class="btn"><span>Guardar borrador</span><span class="kbd">⌘S</span></button>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label">Alertas</div>
+      <div class="alert-list">
+        <button class="ai" data-goto="s-grav">
+          <span class="flag red pill"><span class="d"></span>HIP</span>
+          <span class="t">
+            <b>Hipoteca abierta</b>
+            <span class="sub">Banco Davivienda</span>
+            <span class="meta">Vigente · anot. 09 · 2018</span>
+          </span>
+        </button>
+        <button class="ai" data-goto="s-caut">
+          <span class="flag red pill"><span class="d"></span>EMB</span>
+          <span class="t">
+            <b>Embargo ejecutivo</b>
+            <span class="sub">Juzg. 24 C.M. Bogotá</span>
+            <span class="meta">Vigente · anot. 11 · 2023</span>
+          </span>
+        </button>
+        <button class="ai" data-goto="s-lim">
+          <span class="flag amber pill"><span class="d"></span>VFM</span>
+          <span class="t">
+            <b>Vivienda familiar</b>
+            <span class="sub">Afectación Ley 258/96</span>
+            <span class="meta">Vigente · anot. 04 · 1998</span>
+          </span>
+        </button>
+        <button class="ai" data-goto="s-lim">
+          <span class="flag amber pill"><span class="d"></span>PFI</span>
+          <span class="t">
+            <b>Patrimonio familia</b>
+            <span class="sub">Ley 70/1931</span>
+            <span class="meta">Vigente · anot. 03 · 1995</span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label">Verificación</div>
+      <div class="verify-list">
+        <div class="vi"><span class="check ok" aria-hidden="true">✓</span>Folio válido<span class="sub">ORIP</span></div>
+        <div class="vi"><span class="check ok" aria-hidden="true">✓</span>Anotaciones completas<span class="sub">12/12</span></div>
+        <div class="vi"><span class="check ok" aria-hidden="true">✓</span>Sin falsa tradición<span class="sub">—</span></div>
+        <div class="vi"><span class="check warn" aria-hidden="true">!</span>Vigencia CTL<span class="sub">28d</span></div>
+      </div>
+    </div>
+  </aside>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
