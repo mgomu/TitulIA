@@ -6,7 +6,6 @@ export type ActoCategoria =
   | "LIMITACION"
   | "MEDIDA_CAUTELAR"
   | "CANCELACION"
-  | "APERTURA"
   | "ACLARACION"
   | "OTRO";
 
@@ -40,7 +39,7 @@ const CATALOG: readonly ActoEntry[] = [
   { codigo: "229", tipo: "afectacion_vivienda_familiar", categoria: "LIMITACION", severidad_default: "advertencia" },
   { codigo: "230", tipo: "servidumbre",   categoria: "LIMITACION", severidad_default: "advertencia" },
   // MEDIDAS CAUTELARES
-  { codigo: "430", tipo: "embargo_ejecutivo", categoria: "MEDIDA_CAUTELAR", severidad_default: "critica" },
+  { codigo: "430", tipo: "otro",              categoria: "GRAVAMEN",        severidad_default: "advertencia" }, // OLD SNR: VALORIZACION PLAN DE OBRAS
   { codigo: "441", tipo: "embargo_impuestos", categoria: "MEDIDA_CAUTELAR", severidad_default: "critica" },
   { codigo: "157", tipo: "embargo_ejecutivo", categoria: "MEDIDA_CAUTELAR", severidad_default: "critica" },
   { codigo: "158", tipo: "embargo_impuestos", categoria: "MEDIDA_CAUTELAR", severidad_default: "critica" },
@@ -61,6 +60,17 @@ const CATALOG: readonly ActoEntry[] = [
   { codigo: "901", tipo: "aclaracion",    categoria: "ACLARACION", severidad_default: "info" },
   { codigo: "801", tipo: "aclaracion",    categoria: "ACLARACION", severidad_default: "info" },
   { codigo: "802", tipo: "correccion",    categoria: "ACLARACION", severidad_default: "info" },
+  // --- New 4-digit SNR codes (new format, co-exist with old 3-digit entries) ---
+  { codigo: "0212", tipo: "otro",                categoria: "GRAVAMEN",        severidad_default: "advertencia" }, // 0212 VALORIZACION ESTE Y OTROS
+  { codigo: "0301", tipo: "sucesion",            categoria: "TRANSFERENCIA",   severidad_default: "info" },        // 0301 ADJUDICACION SUCESION DERECHO DE CUOTA
+  { codigo: "0307", tipo: "compraventa",         categoria: "TRANSFERENCIA",   severidad_default: "info" },        // 0307 COMPRAVENTA DERECHOS DE CUOTA
+  { codigo: "0313", tipo: "fiducia",             categoria: "LIMITACION",      severidad_default: "advertencia" }, // 0313 CONSTITUCION DE FIDEICOMISO CIVIL
+  { codigo: "0430", tipo: "embargo_ejecutivo",   categoria: "MEDIDA_CAUTELAR", severidad_default: "critica" },     // 0430 EMBARGO EJECUTIVO DERECHOS DE CUOTA
+  { codigo: "0441", tipo: "embargo_impuestos",   categoria: "MEDIDA_CAUTELAR", severidad_default: "critica" },     // 0441 EMBARGO POR IMPUESTOS MUNICIPALES
+  { codigo: "0841", tipo: "cancelacion_embargo", categoria: "CANCELACION",     severidad_default: "info" },        // 0841 CANCELACION PROVIDENCIA JUDICIAL DE EMBARGO
+  { codigo: "0842", tipo: "cancelacion_embargo", categoria: "CANCELACION",     severidad_default: "info" },        // 0842 CANCELACION PROVIDENCIA ADMINISTRATIVA
+  { codigo: "0843", tipo: "otro",                categoria: "CANCELACION",     severidad_default: "info" },        // 0843 CANCELACION POR VOLUNTAD DE LAS PARTES (FIDEICOMISO)
+  { codigo: "0901", tipo: "aclaracion",          categoria: "ACLARACION",      severidad_default: "info" },        // 0901 ACLARACION
 ] as const;
 
 const BY_CODE = new Map(CATALOG.map((e) => [e.codigo, e]));
@@ -70,10 +80,6 @@ export function lookupActo(codigo: string): ActoEntry | null {
 }
 
 export function parseActoFromEspecificacion(especificacion: string): string | null {
-  const m = especificacion.match(/\b(\d{3})\b/);
+  const m = especificacion.match(/(?:^|[^\d])(\d{3,4})(?=\s|$)/);
   return m ? m[1] : null;
-}
-
-export function listCatalog(): readonly ActoEntry[] {
-  return CATALOG;
 }
