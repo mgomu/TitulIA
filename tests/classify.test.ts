@@ -68,6 +68,34 @@ describe("classifyAnotaciones", () => {
     expect(out[0].cancelada_por_anotacion).toBe(11);
   });
 
+  it("detecta cancelación con marcador 'N°' (común en CTLs)", () => {
+    const parsed = [
+      mk({ n: 7, especificacion_raw: "410 HIPOTECA" }),
+      mk({ n: 10, especificacion_raw: "711 CANCEL", documento: "Se cancela anotación N° 7" }),
+    ];
+    const out = classifyAnotaciones(parsed);
+    expect(out[1].cancela_anotacion).toBe(7);
+    expect(out[0].cancelada_por_anotacion).toBe(10);
+  });
+
+  it("detecta cancelación con marcador 'Nº' (ordinal masculino)", () => {
+    const parsed = [
+      mk({ n: 4, especificacion_raw: "410 HIPOTECA" }),
+      mk({ n: 6, especificacion_raw: "711 CANCEL", documento: "Se cancela anotación Nº 4" }),
+    ];
+    const out = classifyAnotaciones(parsed);
+    expect(out[1].cancela_anotacion).toBe(4);
+  });
+
+  it("detecta cancelación con marcador '#' (registro informal)", () => {
+    const parsed = [
+      mk({ n: 2, especificacion_raw: "410 HIPOTECA" }),
+      mk({ n: 3, especificacion_raw: "711", documento: "Se cancela anotación #2" }),
+    ];
+    const out = classifyAnotaciones(parsed);
+    expect(out[1].cancela_anotacion).toBe(2);
+  });
+
   it("soporta números de anotación de 4 dígitos", () => {
     const parsed = [
       mk({ n: 1200, especificacion_raw: "410 HIPOTECA" }),
