@@ -12,7 +12,7 @@ import { ParsedCtlSchema, type ParsedCtl } from "./schema";
 
 const HAIKU = "claude-haiku-4-5-20251001";
 const TOOL_NAME = "emit_parsed_ctl";
-const MAX_TOKENS = 12000;
+const MAX_TOKENS = 16000;
 
 type JsonSchema = Record<string, unknown>;
 
