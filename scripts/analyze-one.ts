@@ -67,7 +67,7 @@ async function main() {
   const elapsed = Date.now() - start;
 
   console.error(
-    `[llm] model=${trace.model} attempts=${trace.attempts} fallback=${trace.usedFallback} elapsed=${elapsed}ms`,
+    `[llm] parser.attempts=${trace.parser.attempts} analyst.model=${trace.analyst.model} analyst.attempts=${trace.analyst.attempts} fallback=${trace.analyst.usedFallback} elapsed=${elapsed}ms`,
   );
   console.error(
     `[verdict] nivel=${estudio.verdict.nivel} cargas_vigentes=${estudio.verdict.cargas_vigentes.length}`,

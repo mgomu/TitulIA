@@ -94,9 +94,9 @@ async function runCase(c: EvalCase): Promise<CaseResult> {
     }
     const { estudio, trace } = await analyzeCtl(text);
     out.zodValid = true;
-    out.model = trace.model;
-    out.attempts = trace.attempts;
-    out.usedFallback = trace.usedFallback;
+    out.model = trace.analyst.model;
+    out.attempts = trace.analyst.attempts;
+    out.usedFallback = trace.analyst.usedFallback;
     out.matricula = estudio.folio.matricula;
     out.anotaciones = estudio.anotaciones.length;
     out.cargasVigentes = estudio.verdict.cargas_vigentes.length;
