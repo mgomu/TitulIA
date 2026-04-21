@@ -267,3 +267,29 @@ export type EstudioVerdict = z.infer<typeof Verdict>;
 export type EstudioSeveridad = z.infer<typeof Severidad>;
 export type EstudioNivel = z.infer<typeof NivelVerdict>;
 export type EstudioTipoAnotacion = z.infer<typeof TipoAnotacion>;
+
+const ParsedAnotacionSchema = z
+  .object({
+    n: z.number().int().min(1),
+    fecha: z.string(),
+    radicacion: z.string(),
+    documento: z.string(),
+    especificacion_raw: z.string(),
+    valor_acto: z.number().nullable(),
+    de: z.array(Parte),
+    a: z.array(Parte),
+  })
+  .strict();
+
+export const ParsedCtlSchema = z
+  .object({
+    es_ctl_valido: z.boolean(),
+    razon_rechazo: z.string().nullable(),
+    folio: Folio,
+    inmueble: Inmueble,
+    anotaciones: z.array(ParsedAnotacionSchema).min(1),
+  })
+  .strict();
+
+export type ParsedCtl = z.infer<typeof ParsedCtlSchema>;
+export type ParsedAnotacion = z.infer<typeof ParsedAnotacionSchema>;
