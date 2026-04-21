@@ -18,7 +18,7 @@ import {
 const HAIKU = "claude-haiku-4-5-20251001";
 const SONNET = "claude-sonnet-4-6";
 const TOOL_NAME = "emit_analyst_output";
-const MAX_TOKENS = 8000;
+const MAX_TOKENS = 16000;
 
 type JsonSchema = Record<string, unknown>;
 
@@ -134,6 +134,7 @@ export async function analyzeParsed(
 ): Promise<AnalyzeSuccess> {
   const trace: AnalyzeTrace = { model: "haiku", attempts: 0, usedFallback: false };
   const ctx = renderParsedContext(parsed, classified);
+  const debug = !!process.env.TITULIA_DEBUG_LLM;
 
   const baseMessages: Anthropic.Messages.MessageParam[] = [
     { role: "user", content: buildAnalystUserPrompt(ctx) },
@@ -144,6 +145,14 @@ export async function analyzeParsed(
   const p1 = AnalystOutputSchema.safeParse(first);
   if (p1.success) return { output: p1.data, trace };
   trace.lastZodError = formatZod(p1.error);
+  if (debug) {
+    console.error(
+      `[analyst-debug attempt-1] keys=${JSON.stringify(Object.keys((first as object) ?? {}))}`,
+    );
+    console.error(
+      `[analyst-debug attempt-1] preview=${JSON.stringify(first).slice(0, 500)}`,
+    );
+  }
 
   trace.attempts = 2;
   const second = await callAnalyst(HAIKU, [
@@ -153,6 +162,14 @@ export async function analyzeParsed(
   const p2 = AnalystOutputSchema.safeParse(second);
   if (p2.success) return { output: p2.data, trace };
   trace.lastZodError = formatZod(p2.error);
+  if (debug) {
+    console.error(
+      `[analyst-debug attempt-2] keys=${JSON.stringify(Object.keys((second as object) ?? {}))}`,
+    );
+    console.error(
+      `[analyst-debug attempt-2] preview=${JSON.stringify(second).slice(0, 500)}`,
+    );
+  }
 
   trace.model = "sonnet";
   trace.usedFallback = true;
@@ -164,6 +181,14 @@ export async function analyzeParsed(
   const p3 = AnalystOutputSchema.safeParse(third);
   if (p3.success) return { output: p3.data, trace };
   trace.lastZodError = formatZod(p3.error);
+  if (debug) {
+    console.error(
+      `[analyst-debug attempt-3] keys=${JSON.stringify(Object.keys((third as object) ?? {}))}`,
+    );
+    console.error(
+      `[analyst-debug attempt-3] preview=${JSON.stringify(third).slice(0, 500)}`,
+    );
+  }
 
   throw new PipelineError("extract_failed", `analyst: ${trace.lastZodError}`);
 }
