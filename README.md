@@ -1,4 +1,4 @@
-# titula · Estudio de Títulos
+# TitulIA · Estudio de Títulos
 
 > Convierte un Certificado de Tradición y Libertad (CTL) colombiano en un estudio
 > de títulos jurídico estructurado, con semáforo de riesgo y verdict (apto /
@@ -26,10 +26,10 @@ abogado. Este prototipo lo produce en **~30 segundos**. Extrae:
 |--------------------|----------------------------------------------------------------------|
 | Framework          | Next.js 16 (App Router, Turbopack)                                   |
 | Language           | TypeScript (`strict`)                                                |
-| Styling            | CSS (variables + `data-density` scale)                               |
+| Styling            | CSS (variables)                                                      |
 | Runtime            | Vercel Node.js (60s maxDuration + NDJSON streaming)                  |
 | PDF extraction     | `pdfjs-dist/legacy` con cmaps + standard_fonts (Vercel-safe)         |
-| LLM                | Anthropic — `claude-haiku-4-5-20251001` → fallback `claude-sonnet-4-6` |
+| LLM                | Anthropic `claude-haiku-4-5-20251001` → fallback NVIDIA NIM `minimaxai/minimax-m2.7` |
 | Structured output  | Tool use forzado (`tool_choice: {type:"tool"}`) + Zod 4 validation   |
 | Rate limiting      | Upstash Redis sliding window — 5/IP/hora + 100/hora global, fail-open |
 | Tests              | Vitest (36 unit tests)                                               |
@@ -54,7 +54,7 @@ abogado. Este prototipo lo produce en **~30 segundos**. Extrae:
    │                              ├── Haiku tool_use (cache: ephemeral)
    │                              ├── Zod parse
    │                              │     └── retry con error feedback
-   │                              │     └── fallback Sonnet 4.6
+   │                              │     └── fallback MiniMax M2.7 (NVIDIA NIM)
    │  ◄── {stage:"validating"}    │
    │                              ├── es_ctl_valido final check
    │  ◄── {stage:"done", data}    │
@@ -90,12 +90,14 @@ Response `application/x-ndjson`. Cliente consume con `fetch` + `ReadableStream`
 **antes** del rate-limit check para reducir TTFB percibido — el usuario ve
 movimiento inmediato en vez de esperar los 3–8s que tarda Haiku.
 
-### Retry + Sonnet fallback
+### Retry + MiniMax fallback (cross-provider)
 
 Si Haiku falla la validación Zod, segundo intento con error feedback inline
 (el texto del error Zod en el prompt del retry). Si también falla, fallback
-a `claude-sonnet-4-6` (~5x costo de Haiku, pero baja volumen de fallos a ~0).
-Si Sonnet también falla, respuesta `extract_failed` con copy limpio.
+a `minimaxai/minimax-m2.7` vía NVIDIA NIM (OpenAI-compatible, 230B params,
+function calling forzado). El cambio de proveedor es deliberado: si Anthropic
+está degradado el analyst aún responde. Si MiniMax también falla, respuesta
+`extract_failed` con copy limpio.
 
 ### Prompt caching ephemeral
 
@@ -120,9 +122,9 @@ llamadas subsecuentes dentro del TTL solo pagan por los delta tokens.
 | `too_large` | >4 MB (límite de Vercel Hobby) | 413 |
 | `scanned_pdf` | Menos de 500 chars extraídos | 422 |
 | `not_ctl` | Sin 2+ keywords SNR en el texto | 422 |
-| `llm_busy` | Anthropic 429/529 | 503 |
-| `llm_error` | Anthropic 5xx u otro error | 502 |
-| `extract_failed` | Zod falla tras retry + Sonnet fallback | 422 |
+| `llm_busy` | Anthropic 429/529 o NVIDIA 429 | 503 |
+| `llm_error` | Anthropic/NVIDIA 5xx u otro error | 502 |
+| `extract_failed` | Zod falla tras retry + MiniMax fallback | 422 |
 | `timeout` | >55s wall clock | 504 |
 | `rate_limited` | Upstash deny | 429 |
 | `bad_request` | FormData inválido o falta `file` | 400 |
@@ -182,7 +184,11 @@ app/
   legal/page.tsx             Aviso legal
   lib/
     schema.ts                Zod schema + tipos
-    llm.ts                   Anthropic orchestration (Haiku + retry + Sonnet fallback)
+    llm.ts                   Pipeline orchestrator (parse → classify → analyze)
+    llm/nvidia.ts            NVIDIA NIM OpenAI-compatible client (MiniMax fallback)
+    parse.ts                 Haiku tool_use — raw CTL → ParsedCtl
+    classify.ts              TS-puro — añade tipo/severidad/enlaces
+    analyze.ts               Haiku tool_use + MiniMax M2.7 fallback
     prompt.ts                System + user prompts
     pdf-extract.ts           pdfjs legacy + cmaps + page-join
     ctl-detect.ts            Pre-check de keywords SNR

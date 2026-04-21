@@ -1,15 +1,9 @@
 "use client";
 
-import { useApp, type Density } from "@/app/lib/state";
-
-const DENSITIES: { key: Density; label: string }[] = [
-  { key: "compact", label: "Compacto" },
-  { key: "normal", label: "Normal" },
-  { key: "comfortable", label: "Cómodo" },
-];
+import { useApp } from "@/app/lib/state";
 
 export function Header() {
-  const { state, dispatch } = useApp();
+  const { state } = useApp();
 
   const crumb =
     state.view === "result"
@@ -25,7 +19,7 @@ export function Header() {
       <div className="brand">
         <div className="mark" aria-hidden="true" />
         <div className="name">
-          <b>titula</b>
+          <b>TitulIA</b>
         </div>
       </div>
       <nav className="crumbs" aria-label="Ruta">
@@ -36,18 +30,6 @@ export function Header() {
       <div className="top-right">
         <div className="who">
           Demo técnico · <b>No sustituye asesoría jurídica</b>
-        </div>
-        <div className="density" role="group" aria-label="Densidad">
-          {DENSITIES.map(({ key, label }) => (
-            <button
-              key={key}
-              type="button"
-              className={state.density === key ? "on" : undefined}
-              onClick={() => dispatch({ type: "SET_DENSITY", density: key })}
-            >
-              {label}
-            </button>
-          ))}
         </div>
       </div>
     </header>

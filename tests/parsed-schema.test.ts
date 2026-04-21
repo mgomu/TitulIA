@@ -103,6 +103,18 @@ describe("ParsedCtlSchema", () => {
     expect(r.success).toBe(false);
   });
 
+  it("tolera es_ctl_valido=false sin anotaciones (default [])", () => {
+    const sample = {
+      es_ctl_valido: false,
+      razon_rechazo: "No es un CTL",
+      folio: validFolio,
+      inmueble: validInmueble,
+    };
+    const r = ParsedCtlSchema.safeParse(sample);
+    expect(r.success).toBe(true);
+    if (r.success) expect(r.data.anotaciones).toEqual([]);
+  });
+
   it("acepta es_ctl_valido=false con razon_rechazo", () => {
     const sample = {
       es_ctl_valido: false,

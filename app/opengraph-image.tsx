@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "titula · Estudio de Títulos — CTL colombiano a análisis jurídico estructurado";
+  "TitulIA · Estudio de Títulos — CTL colombiano a análisis jurídico estructurado";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -55,7 +55,7 @@ export default async function Image() {
               />
             </div>
           </div>
-          <div style={{ fontSize: 28, fontWeight: 600 }}>titula</div>
+          <div style={{ fontSize: 28, fontWeight: 600 }}>TitulIA</div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>

@@ -6,7 +6,7 @@ export function Firma({ data }: { data: Estudio }) {
     <section className="doc-s" id="s-firma">
       <div className="sig-block">
         <div className="sig">
-          <div className="sig-name">titula · Demo técnico</div>
+          <div className="sig-name">TitulIA · Demo técnico</div>
           <div className="sig-meta">
             Análisis generado automáticamente · {formatDate(data.folio.emision)}
             <br />

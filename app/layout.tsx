@@ -19,18 +19,18 @@ const SITE_DESCRIPTION =
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://titulia.vercel.app"),
-  title: "titula · Estudio de Títulos",
+  title: "TitulIA · Estudio de Títulos",
   description: SITE_DESCRIPTION,
   openGraph: {
-    title: "titula · Estudio de Títulos",
+    title: "TitulIA · Estudio de Títulos",
     description: SITE_DESCRIPTION,
     type: "website",
     locale: "es_CO",
-    siteName: "titula",
+    siteName: "TitulIA",
   },
   twitter: {
     card: "summary_large_image",
-    title: "titula · Estudio de Títulos",
+    title: "TitulIA · Estudio de Títulos",
     description: SITE_DESCRIPTION,
   },
 };

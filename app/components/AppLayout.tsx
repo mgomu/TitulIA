@@ -14,7 +14,7 @@ import { RightRail } from "./RightRail";
 const MAX_BYTES = 4 * 1024 * 1024;
 
 export function AppLayout() {
-  const { state, dispatch } = useApp();
+  const { dispatch } = useApp();
 
   const onFileSelected = useCallback(
     (file: File) => {
@@ -43,7 +43,7 @@ export function AppLayout() {
   );
 
   return (
-    <div data-density={state.density}>
+    <>
       <DisclaimerBanner />
       <Header />
       <div className="app">
@@ -51,6 +51,6 @@ export function AppLayout() {
         <CenterDoc />
         <RightRail />
       </div>
-    </div>
+    </>
   );
 }

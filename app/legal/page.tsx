@@ -3,7 +3,7 @@ import Link from "next/link";
 import { DisclaimerBanner } from "../components/DisclaimerBanner";
 
 export const metadata = {
-  title: "Aviso legal · titula",
+  title: "Aviso legal · TitulIA",
   description:
     "Aviso legal del demo técnico TitulIA — alcance, tratamiento de datos y limitaciones de responsabilidad.",
 };
@@ -19,7 +19,7 @@ export default function LegalPage() {
           </Link>
           <h1>Aviso legal</h1>
           <p className="lede">
-            <b>titula</b> es un demo técnico de portafolio. No es un servicio jurídico y
+            <b>TitulIA</b> es un demo técnico de portafolio. No es un servicio jurídico y
             no constituye asesoría profesional bajo ninguna legislación.
           </p>
 

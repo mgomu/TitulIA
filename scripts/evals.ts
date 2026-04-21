@@ -48,7 +48,7 @@ const CASES: EvalCase[] = [
 interface CaseResult {
   case: EvalCase;
   zodValid: boolean;
-  model: "haiku" | "sonnet" | null;
+  model: "haiku" | "minimax-m2.7" | null;
   attempts: number;
   usedFallback: boolean;
   elapsedMs: number;

@@ -1,8 +1,10 @@
 // app/lib/analyze.ts
 import Anthropic from "@anthropic-ai/sdk";
+import type OpenAI from "openai";
 import { z } from "zod";
 
 import { PipelineError } from "./errors";
+import { MINIMAX_M2_7, callNvidiaTool } from "./llm/nvidia";
 import {
   SYSTEM_PROMPT_ANALYST,
   buildAnalystUserPrompt,
@@ -16,8 +18,9 @@ import {
 } from "./schema";
 
 const HAIKU = "claude-haiku-4-5-20251001";
-const SONNET = "claude-sonnet-4-6";
 const TOOL_NAME = "emit_analyst_output";
+const TOOL_DESCRIPTION =
+  "Emite el análisis jurídico del CTL (cadena de titulares, hallazgos, verdict).";
 const MAX_TOKENS = 16000;
 
 type JsonSchema = Record<string, unknown>;
@@ -68,8 +71,7 @@ async function callAnalyst(
       tools: [
         {
           name: TOOL_NAME,
-          description:
-            "Emite el análisis jurídico del CTL (cadena de titulares, hallazgos, verdict).",
+          description: TOOL_DESCRIPTION,
           input_schema: getToolInputSchema() as Anthropic.Messages.Tool.InputSchema,
           cache_control: { type: "ephemeral" },
         },
@@ -117,7 +119,7 @@ function renderParsedContext(parsed: ParsedCtl, classified: EstudioAnotacion[]):
 }
 
 export interface AnalyzeTrace {
-  model: "haiku" | "sonnet";
+  model: "haiku" | "minimax-m2.7";
   attempts: number;
   usedFallback: boolean;
   lastZodError?: string;
@@ -171,13 +173,22 @@ export async function analyzeParsed(
     );
   }
 
-  trace.model = "sonnet";
+  trace.model = "minimax-m2.7";
   trace.usedFallback = true;
   trace.attempts = 3;
-  const third = await callAnalyst(SONNET, [
+  const nvidiaMessages: OpenAI.Chat.Completions.ChatCompletionMessageParam[] = [
+    { role: "system", content: SYSTEM_PROMPT_ANALYST },
     { role: "user", content: buildAnalystUserPrompt(ctx) },
     { role: "user", content: buildAnalystRetryPrompt(ctx, trace.lastZodError) },
-  ]);
+  ];
+  const third = await callNvidiaTool({
+    model: MINIMAX_M2_7,
+    toolName: TOOL_NAME,
+    toolDescription: TOOL_DESCRIPTION,
+    inputSchema: getToolInputSchema(),
+    maxTokens: MAX_TOKENS,
+    messages: nvidiaMessages,
+  });
   const p3 = AnalystOutputSchema.safeParse(third);
   if (p3.success) return { output: p3.data, trace };
   trace.lastZodError = formatZod(p3.error);

@@ -287,9 +287,19 @@ export const ParsedCtlSchema = z
     razon_rechazo: z.string().nullable(),
     folio: Folio,
     inmueble: Inmueble,
-    anotaciones: z.array(ParsedAnotacionSchema).min(1),
+    anotaciones: z.array(ParsedAnotacionSchema).default([]),
   })
-  .strict();
+  .strict()
+  .superRefine((data, ctx) => {
+    if (data.es_ctl_valido && data.anotaciones.length === 0) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["anotaciones"],
+        message:
+          "Se requiere al menos una anotación cuando es_ctl_valido=true (posible truncación por max_tokens)",
+      });
+    }
+  });
 
 export type ParsedCtl = z.infer<typeof ParsedCtlSchema>;
 export type ParsedAnotacion = z.infer<typeof ParsedAnotacionSchema>;
