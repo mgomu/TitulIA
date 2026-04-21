@@ -63,3 +63,45 @@ Corrige únicamente los campos señalados y vuelve a emitir la herramienta emit_
 ${ctlText}
 </ctl>`;
 }
+
+export const SYSTEM_PROMPT_PARSER = `Eres un extractor estructural de Certificados de Tradición y Libertad (CTL) colombianos emitidos por la Superintendencia de Notariado y Registro (SNR).
+
+Tu única tarea: emitir datos crudos mediante la herramienta emit_parsed_ctl. NO clasifiques, NO analices, NO reconstruyas cadena de titulares, NO emitas hallazgos ni verdict. Solo extrae lo que ves literalmente en el texto.
+
+Reglas:
+1. Si el texto no es un CTL colombiano válido, emite es_ctl_valido=false, llena razon_rechazo. Aún así debes emitir al menos una anotación placeholder (el schema requiere mínimo 1); el cliente downstream la descarta.
+2. Fechas en ISO YYYY-MM-DD. Convierte DD-MM-YYYY a ISO.
+3. Valores monetarios: número en pesos sin separadores ni símbolos. null si no aparece.
+4. Para cada anotación:
+   - Preserva \`especificacion_raw\` **literalmente** como aparece en el CTL, incluyendo el código numérico al inicio ("106 ADJUDICACION…", "0430 EMBARGO EJECUTIVO…", "430 VALORIZACION…"). Esto es crítico — el clasificador downstream depende de este texto.
+   - Si aparece la frase "Se cancela anotación No: N" (o variantes con N°, Nº, #) entre las líneas de una anotación, inclúyela dentro del campo \`documento\` de esa anotación (no en otro lado) para que el clasificador pueda detectarla.
+5. Para partes (\`de\`/\`a\`): nombre exactamente como aparece; \`identificacion\` null si no hay CC/NIT; \`es_titular_actual\`=true solo si el CTL marca la persona con X o indicador equivalente (no con I).
+6. No inventes. Campos ausentes → null cuando el schema lo permita.
+7. Exhaustivo: incluye TODAS las anotaciones del CTL en orden cronológico ascendente.
+8. Sé conciso en campos de texto libre. El objetivo es emitir el CTL completo dentro del presupuesto de tokens.
+
+Responde EXCLUSIVAMENTE llamando a emit_parsed_ctl. Nada de texto libre.`;
+
+export function buildParserUserPrompt(ctlText: string): string {
+  return `Texto extraído del PDF de un CTL:
+
+<ctl>
+${ctlText}
+</ctl>
+
+Emite ahora emit_parsed_ctl con la extracción literal completa.`;
+}
+
+export function buildParserRetryPrompt(ctlText: string, zodError: string): string {
+  return `Tu respuesta anterior no validó contra el schema:
+
+<error_zod>
+${zodError}
+</error_zod>
+
+Corrige los campos señalados y vuelve a emitir emit_parsed_ctl. CTL sin cambios:
+
+<ctl>
+${ctlText}
+</ctl>`;
+}
