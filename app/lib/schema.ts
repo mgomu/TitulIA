@@ -293,3 +293,13 @@ export const ParsedCtlSchema = z
 
 export type ParsedCtl = z.infer<typeof ParsedCtlSchema>;
 export type ParsedAnotacion = z.infer<typeof ParsedAnotacionSchema>;
+
+export const AnalystOutputSchema = z
+  .object({
+    cadena_titulares: EstudioSchema.shape.cadena_titulares,
+    hallazgos: EstudioSchema.shape.hallazgos,
+    verdict: EstudioSchema.shape.verdict,
+  })
+  .strict();
+
+export type AnalystOutput = z.infer<typeof AnalystOutputSchema>;
